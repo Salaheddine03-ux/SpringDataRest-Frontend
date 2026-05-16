@@ -26,10 +26,23 @@ class VoitureClass extends Component {
   };
 
   componentDidMount() {
-    const voitureId = this.props.params.id;
-    if (voitureId) {
-      axios.get("http://localhost:8080/voitures/" + voitureId)
-        .then(response => this.setState({ ...response.data }));
+      const voitureId = this.props.params.id;
+      console.log("VoitureId:", voitureId);
+      if (voitureId) {
+        axios.get("/voitures/" + voitureId)
+            .then(response => {
+                console.log("Data:", response.data);
+                this.setState({
+                    id: response.data.id,
+                    marque: response.data.marque,
+                    modele: response.data.modele,
+                    couleur: response.data.couleur,
+                    immatricule: response.data.immatricule,
+                    annee: response.data.annee,
+                    prix: response.data.prix
+                });
+            })
+            .catch(error => console.log("Erreur:", error));
     }
   }
 
@@ -49,7 +62,7 @@ class VoitureClass extends Component {
       annee: this.state.annee, prix: this.state.prix
     };
     const voitureId = this.props.params.id;
-    const url = "http://localhost:8080/voitures" + (voitureId ? "/" + voitureId : "");
+    const url = "/voitures" + (voitureId ? "/" + voitureId : "");
     const method = voitureId ? axios.put : axios.post;
 
     method(url, voiture).then(response => {
